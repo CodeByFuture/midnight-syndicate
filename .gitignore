@@ -13,3 +13,5 @@ nexus-arena/
 *.tmp
 Thumbs.db
 .DS_Store
+
+.vercel
