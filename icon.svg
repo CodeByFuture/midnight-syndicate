@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Orbit Chatbot Studio icon">
+  <defs>
+    <linearGradient id="orbit-chatbot" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a59" />
+      <stop offset="100%" stop-color="#74d4ff" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#171124" />
+  <circle cx="178" cy="78" r="36" fill="url(#orbit-chatbot)" opacity="0.8" />
+  <path
+    d="M60 78c0-21 17-38 38-38h60c21 0 38 17 38 38v44c0 21-17 38-38 38h-26l-34 28v-28H98c-21 0-38-17-38-38V78Z"
+    fill="none"
+    stroke="url(#orbit-chatbot)"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="14"
+  />
+  <path
+    d="M94 106h68M94 128h46"
+    fill="none"
+    stroke="#fff8f0"
+    stroke-linecap="round"
+    stroke-width="12"
+  />
+</svg>

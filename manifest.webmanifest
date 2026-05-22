@@ -1,0 +1,16 @@
+{
+  "name": "Midnight Syndicate",
+  "short_name": "Syndicate",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "description": "A cinematic social deduction Mafia game with lobbies, roles, chat, stats, logs, and replay-ready match flow.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

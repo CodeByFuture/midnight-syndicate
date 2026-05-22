@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <title>Midnight Syndicate</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="top-nav">
+        <button class="brand-mark" id="home-button" type="button" aria-label="Midnight Syndicate home">
+          <span class="brand-sigil">MS</span>
+          <span>
+            <strong>Midnight Syndicate</strong>
+            <small>Social deduction command center</small>
+          </span>
+        </button>
+        <nav class="nav-tabs" aria-label="Primary">
+          <button class="nav-tab is-active" type="button" data-view="lobby">Lobby</button>
+          <button class="nav-tab" type="button" data-view="profile">Profile</button>
+          <button class="nav-tab" type="button" data-view="leaderboard">Ranks</button>
+          <button class="nav-tab" type="button" data-view="codex">Roles</button>
+        </nav>
+        <div class="network-pill" id="network-pill">
+          <span></span>
+          Local realtime
+        </div>
+      </header>
+
+      <main id="app" class="app-view" aria-live="polite"></main>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+    <div class="cinematic-layer" id="cinematic-layer" aria-hidden="true"></div>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>
