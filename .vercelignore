@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+
+.vs
+ArenaSurvival
+nexus-arena
+node_modules
+
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
