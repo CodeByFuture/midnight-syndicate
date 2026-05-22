@@ -158,6 +158,7 @@ let pendingClearRoomId = "";
 
 const netState = {
   online: false,
+  hosted: false,
   syncing: false,
   lanUrls: [],
   lastPullAt: 0,
@@ -295,7 +296,9 @@ function updateNetworkPill() {
   }
 
   const label = netState.online
-    ? netState.lanUrls[0]
+    ? netState.hosted
+      ? "Hosted online"
+      : netState.lanUrls[0]
       ? `LAN online: ${netState.lanUrls[0].replace(/^https?:\/\//, "")}`
       : "LAN online"
     : "Local only";
@@ -314,6 +317,7 @@ async function pullServerState({ silent = true } = {}) {
 
     const payload = await response.json();
     netState.online = true;
+    netState.hosted = Boolean(payload.hosted);
     netState.lanUrls = Array.isArray(payload.lanUrls) ? payload.lanUrls : [];
     netState.lastPullAt = Date.now();
 
@@ -336,6 +340,7 @@ async function pullServerState({ silent = true } = {}) {
     return true;
   } catch {
     netState.online = false;
+    netState.hosted = false;
     updateNetworkPill();
 
     if (!silent) {
@@ -380,6 +385,7 @@ async function pushServerState() {
 
     const result = await response.json();
     netState.online = true;
+    netState.hosted = Boolean(result.hosted);
     netState.lanUrls = Array.isArray(result.lanUrls) ? result.lanUrls : [];
     updateNetworkPill();
   } catch {
@@ -1088,6 +1094,8 @@ function lobbyTemplate() {
           <p>
             ${netState.online && netState.lanUrls[0]
               ? `Friend invite URL: ${escapeHtml(netState.lanUrls[0])}`
+              : netState.online && netState.hosted
+              ? `Live online at ${escapeHtml(location.origin)}`
               : "Start the dev server to enable LAN invites for friends."}
           </p>
           <div class="hero-actions">
